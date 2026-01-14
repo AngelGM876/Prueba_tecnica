@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sistema de asignación automática de horarios académicos con detección de conflictos">
+    <title>Asignación de Horarios Académicos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sistema de Asignación de Horarios</h1>
+            <p class="subtitle">Asignación automática con detección de conflictos</p>
+        </header>
+
+        <section class="controls">
+            <button id="generateScheduleBtn" class="btn-primary">
+                <span class="btn-icon">📅</span>
+                Generar Horario
+            </button>
+            <button id="resetBtn" class="btn-secondary">
+                <span class="btn-icon">🔄</span>
+                Reiniciar
+            </button>
+        </section>
+
+        <div id="messageContainer" class="message-container"></div>
+
+        <section class="data-summary">
+            <div class="summary-card">
+                <div class="summary-icon">👨‍🏫</div>
+                <div class="summary-info">
+                    <span class="summary-label">Docentes</span>
+                    <span id="teacherCount" class="summary-value">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">📚</div>
+                <div class="summary-info">
+                    <span class="summary-label">Materias</span>
+                    <span id="subjectCount" class="summary-value">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">👥</div>
+                <div class="summary-info">
+                    <span class="summary-label">Grupos</span>
+                    <span id="groupCount" class="summary-value">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">✅</div>
+                <div class="summary-info">
+                    <span class="summary-label">Clases Asignadas</span>
+                    <span id="assignedCount" class="summary-value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="schedule-section">
+            <h2>Horario Generado</h2>
+            <div id="scheduleContainer" class="schedule-container">
+                <p class="empty-state">Presiona "Generar Horario" para crear la asignación</p>
+            </div>
+        </section>
+
+        <section class="legend">
+            <h3>Información del Sistema</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color success"></div>
+                    <span>Clase asignada correctamente</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color conflict"></div>
+                    <span>Conflicto detectado</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color empty"></div>
+                    <span>Sin asignación</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
