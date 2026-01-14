@@ -34,3 +34,15 @@ class Materia {
         this.horasPorSemana = horasPorSemana;
     }
 }
+
+/**
+ * Clase Grupo
+ * Representa un grupo de estudiantes
+ */
+class Grupo {
+    constructor(id, nombre, materias) {
+        this.id = id;
+        this.nombre = nombre;
+        this.materias = materias;
+    }
+}
