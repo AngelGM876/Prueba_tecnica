@@ -257,3 +257,137 @@ class GestorHorarios {
         };
     }
 }
+
+class InterfazHorarios {
+    constructor() {
+        this.gestor = new GestorHorarios();
+        this.inicializarEventos();
+        this.actualizarEstadisticas();
+    }
+
+    inicializarEventos() {
+        const btnGenerar = document.getElementById('generateScheduleBtn');
+        const btnReset = document.getElementById('resetBtn');
+
+        btnGenerar.addEventListener('click', () => this.generarHorario());
+        btnReset.addEventListener('click', () => this.reiniciar());
+    }
+
+    mostrarMensajes(mensajes) {
+        const container = document.getElementById('messageContainer');
+        container.innerHTML = '';
+
+        const exitosos = mensajes.filter(m => m.tipo === 'success').length;
+        const errores = mensajes.filter(m => m.tipo === 'error');
+
+        if (exitosos > 0) {
+            const msg = document.createElement('div');
+            msg.className = 'message message-success';
+            msg.innerHTML = `<span>✅</span><span>${exitosos} materias asignadas correctamente</span>`;
+            container.appendChild(msg);
+        }
+
+        errores.forEach(error => {
+            const msg = document.createElement('div');
+            msg.className = 'message message-error';
+            msg.innerHTML = `<span>⚠️</span><span>${error.mensaje}</span>`;
+            container.appendChild(msg);
+        });
+    }
+
+    actualizarEstadisticas() {
+        const stats = this.gestor.obtenerEstadisticas();
+
+        document.getElementById('teacherCount').textContent = stats.totalDocentes;
+        document.getElementById('subjectCount').textContent = stats.totalMaterias;
+        document.getElementById('groupCount').textContent = stats.totalGrupos;
+        document.getElementById('assignedCount').textContent = stats.clasesAsignadas;
+    }
+
+    renderizarHorario() {
+        const container = document.getElementById('scheduleContainer');
+        const tabla = this.gestor.obtenerHorarioTabla();
+
+        let html = '<table class="schedule-table">';
+
+        html += '<thead><tr><th>Hora \\ Día</th>';
+        this.gestor.dias.forEach(dia => {
+            html += `<th>${dia}</th>`;
+        });
+        html += '</tr></thead><tbody>';
+
+        this.gestor.horas.forEach(hora => {
+            html += `<tr><th>${hora}</th>`;
+
+            this.gestor.dias.forEach(dia => {
+                const asignaciones = tabla[dia][hora];
+
+                if (asignaciones.length === 0) {
+                    html += '<td><div class="cell-content"><span class="empty-cell">-</span></div></td>';
+                } else {
+                    const cellClass = asignaciones.length > 1 ? 'conflict-cell' : '';
+                    html += `<td class="${cellClass}">`;
+
+                    asignaciones.forEach((asig, index) => {
+                        if (index > 0) html += '<hr style="margin: 0.5rem 0; border-color: var(--border-color);">';
+
+                        html += '<div class="cell-content">';
+                        html += `<span class="subject-name">${asig.materia.nombre}</span>`;
+                        html += `<span class="teacher-name">${asig.docente.nombre}</span>`;
+                        html += `<span class="group-name">${asig.grupo.nombre}</span>`;
+                        html += '</div>';
+                    });
+
+                    html += '</td>';
+                }
+            });
+
+            html += '</tr>';
+        });
+
+        html += '</tbody></table>';
+        container.innerHTML = html;
+    }
+
+    generarHorario() {
+        const btn = document.getElementById('generateScheduleBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="loading"></span><span>Generando...</span>';
+
+        setTimeout(() => {
+            const resultado = this.gestor.generarHorario();
+
+            this.mostrarMensajes(resultado.mensajes);
+            this.renderizarHorario();
+            this.actualizarEstadisticas();
+
+            btn.disabled = false;
+            btn.innerHTML = '<span class="btn-icon">📅</span><span>Generar Horario</span>';
+        }, 500);
+    }
+
+    reiniciar() {
+        this.gestor.reiniciar();
+
+        const container = document.getElementById('scheduleContainer');
+        container.innerHTML = '<p class="empty-state">Presiona "Generar Horario" para crear la asignación</p>';
+
+        const messageContainer = document.getElementById('messageContainer');
+        messageContainer.innerHTML = '';
+
+        this.actualizarEstadisticas();
+
+        const msg = document.createElement('div');
+        msg.className = 'message message-success';
+        msg.innerHTML = '<span>🔄</span><span>Sistema reiniciado correctamente</span>';
+        messageContainer.appendChild(msg);
+
+        setTimeout(() => {
+            messageContainer.innerHTML = '';
+        }, 3000);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    new InterfazHorarios();
+});
