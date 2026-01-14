@@ -46,3 +46,19 @@ class Grupo {
         this.materias = materias;
     }
 }
+
+/**
+ * Clase AsignacionHorario
+ * Representa una clase asignada en un horario específico
+ */
+class AsignacionHorario {
+    constructor(dia, hora, materia, docente, grupo) {
+        this.dia = dia;
+        this.hora = hora;
+        this.materia = materia;
+        this.docente = docente;
+        this.grupo = grupo;
+        this.conflicto = false;
+        this.mensajeConflicto = '';
+    }
+}
