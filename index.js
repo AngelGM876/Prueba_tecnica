@@ -22,3 +22,15 @@ class Docente {
         return this.disponibilidad.some(d => d.dia === dia && d.hora === hora);
     }
 }
+
+/**
+ * Clase Materia
+ * Representa una asignatura del plan de estudios
+ */
+class Materia {
+    constructor(id, nombre, horasPorSemana) {
+        this.id = id;
+        this.nombre = nombre;
+        this.horasPorSemana = horasPorSemana;
+    }
+}
