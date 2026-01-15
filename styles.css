@@ -117,6 +117,107 @@ body {
     flex-wrap: wrap;
 }
 
+.editor-controls {
+    margin: 1.5rem 0 2rem 0;
+}
+
+.forms-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.form-card {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 220px;
+    border: 1px solid var(--border-color);
+}
+
+.form-card input {
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.assignment {
+    cursor: grab;
+    padding: 0.4rem;
+    border-radius: 8px;
+    background: rgba(99,102,241,0.12);
+    border: 1px solid rgba(99,102,241,0.2);
+}
+
+.assignment:active { cursor: grabbing; }
+
+.teacher-schedules {
+    margin-top: 2rem;
+}
+
+.teacher-schedules-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.mini-schedule {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.mini-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.mini-schedule-table th,
+.mini-schedule-table td {
+    padding: 0.25rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    min-width: 40px;
+}
+
+.mini-schedule .assignment {
+    padding: 0.2rem;
+    font-size: 0.75rem;
+}
+
+.room-name {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* Mini schedule interaction styles */
+.mini-schedule td.drag-over {
+    background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(99,102,241,0.06));
+    outline: 2px dashed var(--primary-light);
+}
+
+.mini-schedule .assignment.conflict {
+    background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06));
+    border-color: var(--error-color);
+}
+
+.mini-schedule .assignment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    align-items: center;
+}
+
 button {
     padding: 1rem 2rem;
     font-size: 1rem;
