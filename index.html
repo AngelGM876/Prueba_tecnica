@@ -14,7 +14,7 @@
     <div class="container">
         <header class="header">
             <h1>Sistema de Asignación de Horarios</h1>
-            <p class="subtitle">Asignación automática con detección de conflictos</p>
+            <p class="subtitle"></p>
         </header>
 
         <section class="controls">
@@ -28,6 +28,51 @@
             </button>
         </section>
 
+        <section class="editor-controls">
+            <h3>Agregar elementos</h3>
+            <div class="forms-row">
+                <div class="form-card">
+                    <label>Docente (nombre) y materias (IDs, comas)</label>
+                    <input id="newTeacherName" placeholder="Ej: Ana Pérez" />
+                    <input id="newTeacherSubjects" placeholder="Ej: M1,M3" />
+                    <button id="addTeacherBtn" class="btn-secondary">Agregar Docente</button>
+                </div>
+
+                <div class="form-card">
+                    <label>Materia (ID) y horas por semana</label>
+                    <input id="newSubjectId" placeholder="Ej: M7" />
+                    <input id="newSubjectName" placeholder="Nombre materia" />
+                    <input id="newSubjectHours" type="number" placeholder="Horas" />
+                    <button id="addSubjectBtn" class="btn-secondary">Agregar Materia</button>
+                </div>
+
+                <div class="form-card">
+                    <label>Grupo (ID) y materias (IDs, comas)</label>
+                    <input id="newGroupId" placeholder="Ej: 1C" />
+                    <input id="newGroupSubjects" placeholder="Ej: M1,M2" />
+                    <button id="addGroupBtn" class="btn-secondary">Agregar Grupo</button>
+                </div>
+            </div>
+        </section>
+        <section class="admin-controls">
+            <h3>Administrar elementos</h3>
+            <div class="forms-row">
+                <div class="form-card" id="teachersList">
+                    <strong>Docentes</strong>
+                    <div id="teachersContainer"></div>
+                </div>
+
+                <div class="form-card" id="subjectsList">
+                    <strong>Materias</strong>
+                    <div id="subjectsContainer"></div>
+                </div>
+
+                <div class="form-card" id="groupsList">
+                    <strong>Grupos</strong>
+                    <div id="groupsContainer"></div>
+                </div>
+            </div>
+        </section>
         <div id="messageContainer" class="message-container"></div>
 
         <section class="data-summary">
@@ -66,6 +111,16 @@
             <div id="scheduleContainer" class="schedule-container">
                 <p class="empty-state">Presiona "Generar Horario" para crear la asignación</p>
             </div>
+        </section>
+
+        <section class="teacher-schedules">
+            <h2>Horarios por Docente</h2>
+            <div id="teacherSchedulesContainer" class="teacher-schedules-container"></div>
+        </section>
+
+        <section class="teacher-group-schedules">
+            <h2>Horarios por Docente y Grupo</h2>
+            <div id="teacherGroupSchedulesContainer" class="teacher-schedules-container"></div>
         </section>
 
         <section class="legend">
